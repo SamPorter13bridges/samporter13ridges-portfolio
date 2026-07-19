@@ -1,6 +1,6 @@
 /* eslint-disable react/no-unknown-property */
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { forwardRef, useLayoutEffect, useMemo, useRef } from 'react';
+import { forwardRef, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Color } from 'three';
 
 const hexToNormalizedRGB = (hex) => {
@@ -104,6 +104,23 @@ const Silk = ({
   rotation = 0
 }) => {
   const meshRef = useRef();
+  const [shouldAnimate, setShouldAnimate] = useState(true);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateAnimationState = () => {
+      setShouldAnimate(document.visibilityState === 'visible' && !reducedMotion.matches);
+    };
+
+    updateAnimationState();
+    document.addEventListener('visibilitychange', updateAnimationState);
+    reducedMotion.addEventListener('change', updateAnimationState);
+
+    return () => {
+      document.removeEventListener('visibilitychange', updateAnimationState);
+      reducedMotion.removeEventListener('change', updateAnimationState);
+    };
+  }, []);
 
   const uniforms = useMemo(
     () => ({
@@ -118,7 +135,7 @@ const Silk = ({
   );
 
   return (
-    <Canvas dpr={[1, 2]} frameloop="always">
+    <Canvas dpr={[1, 1.5]} frameloop={shouldAnimate ? 'always' : 'demand'}>
       <SilkPlane ref={meshRef} uniforms={uniforms} />
     </Canvas>
   );

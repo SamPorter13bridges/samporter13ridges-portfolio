@@ -63,6 +63,10 @@ button {
   padding-top: 6rem;
 }
 
+.route-loading {
+  min-height: 100vh;
+}
+
 .page-padding {
   padding-left: 2rem;
   padding-right: 2rem;
@@ -195,10 +199,9 @@ button {
 
 .hero-title,
 .page-header h1,
-.detail-copy h1,
-.project-copy h1,
-.about-copy h1,
-.map-section h1 {
+  .detail-copy h1,
+  .project-copy h1,
+  .about-copy h1 {
   margin: 0 0 1.5rem;
   font-family: 'Noto Serif SC', 'Noto Serif', serif;
   font-weight: 300;
@@ -217,10 +220,9 @@ button {
 }
 
 .hero-text,
-.page-header p,
-.project-copy p,
-.about-copy p,
-.map-section p {
+  .page-header p,
+  .project-copy p,
+  .about-copy p {
   max-width: 36rem;
   color: var(--muted);
   line-height: 1.8;
@@ -261,353 +263,6 @@ button {
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(4px);
   padding: 0.5rem;
-}
-
-.footprint-section {
-  max-width: 1920px;
-  margin: 0 auto;
-  padding: 2rem 2rem 5rem;
-}
-
-.footprint-copy {
-  max-width: 52rem;
-  margin-bottom: 2rem;
-}
-
-.footprint-title {
-  margin: 0 0 1rem;
-  font-family: 'Noto Serif SC', 'Noto Serif', serif;
-  font-weight: 300;
-  font-size: clamp(2.2rem, 5vw, 4rem);
-}
-
-.footprint-text {
-  margin: 0;
-  max-width: 42rem;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.footprint-layout {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 1.5rem;
-  align-items: stretch;
-}
-
-.footprint-map-board,
-.footprint-card {
-  position: relative;
-  border-radius: 1.2rem;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-}
-
-.footprint-map-board {
-  min-height: 38rem;
-  padding: 1.25rem;
-  overscroll-behavior: contain;
-  touch-action: none;
-}
-
-.footprint-map-board-large {
-  min-height: 46rem;
-}
-
-.footprint-map-controls {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 5;
-  display: flex;
-  gap: 0.5rem;
-}
-
-.footprint-map-control {
-  border: 1px solid rgba(244, 239, 231, 0.14);
-  background: rgba(255, 255, 255, 0.07);
-  color: #f4efe7;
-  border-radius: 999px;
-  width: 2.5rem;
-  height: 2.5rem;
-  cursor: pointer;
-  backdrop-filter: blur(14px);
-  font-size: 1rem;
-  line-height: 1;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-  transition: background 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
-}
-
-.footprint-map-control:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(244, 239, 231, 0.24);
-  transform: translateY(-1px);
-}
-
-.footprint-map-control.is-reset {
-  width: auto;
-  padding: 0 1rem;
-  font-size: 0.82rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.footprint-map-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 4500 / 2234;
-}
-
-.footprint-map-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.footprint-geography {
-  fill: #d7e1f0;
-  stroke: rgba(18, 24, 36, 0.22);
-  stroke-width: 0.4;
-}
-
-.footprint-marker-group {
-  cursor: pointer;
-  opacity: 0.72;
-  transition: opacity 0.22s ease, transform 0.22s ease;
-}
-
-.footprint-marker-group:hover {
-  opacity: 1;
-}
-
-.footprint-marker-core {
-  fill: #d9b56d;
-}
-
-.footprint-marker-ring {
-  fill: rgba(217, 181, 109, 0.08);
-  stroke: rgba(217, 181, 109, 0.8);
-  stroke-width: 1.1;
-}
-
-.footprint-marker-pulse-circle {
-  fill: rgba(217, 181, 109, 0.16);
-  animation: pulse 2s infinite;
-}
-
-.footprint-marker-group.is-active .footprint-marker-core {
-  fill: #ffe1a3;
-}
-
-.footprint-marker-group.is-active .footprint-marker-ring {
-  fill: rgba(255, 225, 163, 0.18);
-  stroke: rgba(255, 225, 163, 0.95);
-}
-
-.footprint-marker-group.is-active .footprint-marker-pulse-circle {
-  fill: rgba(255, 225, 163, 0.2);
-}
-
-.footprint-card {
-  padding: 1.5rem;
-  min-height: 46rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.footprint-card-animated {
-  animation: footprintCardEnter 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.footprint-card-empty {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.footprint-card-label {
-  margin: 0 0 0.65rem;
-  color: rgba(244, 239, 231, 0.45);
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-size: 0.68rem;
-}
-
-.footprint-card-country {
-  margin: 0 0 0.5rem;
-  color: var(--secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 0.72rem;
-}
-
-.footprint-card-title {
-  margin: 0 0 1rem;
-  font-family: 'Noto Serif SC', 'Noto Serif', serif;
-  font-size: 2rem;
-  font-weight: 400;
-}
-
-.footprint-card-description {
-  margin: 0 0 1.5rem;
-  color: var(--muted);
-  line-height: 1.75;
-}
-
-.footprint-card-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 0 0 1.35rem;
-}
-
-.footprint-card-stat {
-  padding: 0.9rem 1rem;
-  border-radius: 0.95rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(244, 239, 231, 0.08);
-}
-
-.footprint-card-stat span {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: rgba(244, 239, 231, 0.48);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.68rem;
-}
-
-.footprint-card-stat strong {
-  color: #f7f2eb;
-  font-weight: 600;
-  font-size: 1.35rem;
-}
-
-.footprint-recommendation {
-  margin: 0 0 1.35rem;
-  padding: 1rem 1.05rem;
-  border-radius: 1rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(244, 239, 231, 0.08);
-}
-
-.footprint-recommendation span {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: rgba(244, 239, 231, 0.45);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.68rem;
-}
-
-.footprint-recommendation strong {
-  display: block;
-  color: #f7f2eb;
-  font-size: 1.15rem;
-  margin-bottom: 0.35rem;
-}
-
-.footprint-recommendation p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 0.96rem;
-}
-
-.footprint-recommendation-button {
-  margin-top: 0.85rem;
-}
-
-.footprint-card-actions {
-  display: flex;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-  margin: 0 0 1.4rem;
-}
-
-.footprint-featured-button {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 1rem;
-  margin: 0 0 1.2rem;
-  padding: 0.7rem;
-  border: 1px solid rgba(244, 239, 231, 0.08);
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.04);
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.footprint-featured-image {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-  border-radius: 0.75rem;
-}
-
-.footprint-featured-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.footprint-featured-copy span {
-  color: rgba(244, 239, 231, 0.45);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.68rem;
-  margin-bottom: 0.45rem;
-}
-
-.footprint-featured-copy strong {
-  color: #f7f2eb;
-  font-size: 1.12rem;
-  line-height: 1.45;
-}
-
-.footprint-archive-link {
-  align-self: flex-start;
-}
-
-.footprint-photo-scroller {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding-right: 0.2rem;
-  overscroll-behavior: contain;
-}
-
-.footprint-photo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.footprint-photo-button {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-}
-
-.footprint-photo {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-  border-radius: 0.85rem;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-.footprint-photo:hover {
-  transform: scale(0.98);
-  opacity: 0.92;
 }
 
 .hero-image,
@@ -888,8 +543,15 @@ button {
 }
 
 .archive-scroller-viewport {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   width: 100%;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+
+.archive-scroller-viewport::-webkit-scrollbar {
+  display: none;
 }
 
 .archive-scroller-track {
@@ -897,7 +559,6 @@ button {
   gap: 1rem;
   width: max-content;
   padding-bottom: 0.5rem;
-  will-change: transform;
 }
 
 .archive-card {
@@ -1065,8 +726,7 @@ button {
 }
 
 .project-grid,
-.about-grid,
-.map-section {
+.about-grid {
   max-width: 1720px;
   margin: 0 auto;
 }
@@ -1402,18 +1062,6 @@ button {
   }
 }
 
-@keyframes footprintCardEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(18px) scale(0.985);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @media (max-width: 900px) {
   .hero,
   .detail-grid,
@@ -1422,7 +1070,6 @@ button {
   .about-panel,
   .gallery-grid,
   .notes-grid,
-  .footprint-layout,
   .exhibition-story-grid {
     grid-template-columns: 1fr;
   }
@@ -1440,8 +1087,7 @@ button {
   .page-padding,
   .exhibition-main,
   .detail-main,
-  .site-footer,
-  .footprint-section {
+  .site-footer {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
   }
@@ -1473,18 +1119,6 @@ button {
   .exhibition-photo-shell {
     min-height: 56vh;
     padding: 1rem;
-  }
-
-  .footprint-map-board {
-    min-height: 24rem;
-  }
-
-  .footprint-map-board-large {
-    min-height: 26rem;
-  }
-
-  .footprint-map-frame {
-    aspect-ratio: 4500 / 2234;
   }
 
   .lightbox-backdrop {

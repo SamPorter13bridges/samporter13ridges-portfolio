@@ -1,0 +1,527 @@
+.map-archive-section {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 2rem 2rem 5rem;
+}
+
+.map-archive-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: 1.6rem;
+}
+
+.map-archive-intro h1 {
+  margin: 0.5rem 0 0;
+  font-family: 'Noto Serif SC', 'Noto Serif', serif;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 300;
+  text-wrap: balance;
+}
+
+.map-archive-intro > p {
+  max-width: 34rem;
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.map-archive-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(21rem, 0.72fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.map-archive-map-board,
+.map-archive-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+}
+
+.map-archive-map-board {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  aspect-ratio: 900 / 520;
+  overflow: hidden;
+  padding: 0;
+}
+
+.map-archive-map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-archive-geography {
+  fill: #cfd9e7;
+  stroke: rgba(13, 18, 28, 0.34);
+  stroke-width: 0.38;
+  outline: none;
+}
+
+.map-archive-country-marker {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-archive-country-hit {
+  fill: transparent;
+}
+
+.map-archive-country-symbol {
+  fill: #14171e;
+  stroke: #f2d59c;
+  stroke-width: 1.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 220ms ease, stroke 220ms ease, transform 220ms ease;
+}
+
+.map-archive-country-code,
+.map-archive-country-label {
+  fill: #151821;
+  stroke: rgba(235, 241, 248, 0.92);
+  stroke-width: 2.5px;
+  paint-order: stroke;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.map-archive-country-code {
+  font-size: 9px;
+}
+
+.map-archive-country-label {
+  font-size: 10px;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.map-archive-country-marker:hover .map-archive-country-symbol,
+.map-archive-country-marker:focus-visible .map-archive-country-symbol,
+.map-archive-country-marker.is-active .map-archive-country-symbol {
+  fill: #d9b56d;
+  stroke: #151821;
+  transform: scale(1.35);
+}
+
+.map-archive-country-marker:hover .map-archive-country-label,
+.map-archive-country-marker:focus-visible .map-archive-country-label,
+.map-archive-country-marker.is-active .map-archive-country-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.map-archive-country-rail {
+  display: none;
+}
+
+.map-archive-panel-anchor {
+  min-width: 0;
+  scroll-margin-top: 6.5rem;
+}
+
+.map-archive-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 38rem;
+  padding: clamp(1.25rem, 2vw, 1.8rem);
+  overflow: hidden;
+  animation: mapArchivePanelEnter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.map-archive-panel-empty {
+  justify-content: center;
+}
+
+.map-archive-panel-kicker,
+.map-archive-photo-count {
+  margin: 0 0 0.65rem;
+  color: var(--secondary);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.map-archive-panel h3 {
+  margin: 0;
+  font-family: 'Noto Serif SC', 'Noto Serif', serif;
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 400;
+}
+
+.map-archive-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.map-archive-clear,
+.map-archive-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: rgba(244, 239, 231, 0.58);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.map-archive-clear:hover,
+.map-archive-link:hover {
+  color: #f8e7c3;
+}
+
+.map-archive-photo-count {
+  margin-top: 0.35rem;
+  color: rgba(244, 239, 231, 0.42);
+}
+
+.map-archive-panel-description {
+  margin: 0 0 1.3rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.map-archive-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0.4rem 0 1.2rem;
+}
+
+.map-archive-stats div {
+  padding: 0.9rem;
+  border: 1px solid rgba(244, 239, 231, 0.08);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.map-archive-stats strong,
+.map-archive-stats span {
+  display: block;
+}
+
+.map-archive-stats strong {
+  color: #f7f2eb;
+  font-size: 1.45rem;
+}
+
+.map-archive-stats span {
+  margin-top: 0.2rem;
+  color: rgba(244, 239, 231, 0.46);
+  font-size: 0.76rem;
+}
+
+.map-archive-recommendation {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid rgba(217, 181, 109, 0.26);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(217, 181, 109, 0.14), rgba(255, 255, 255, 0.04));
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-archive-recommendation span,
+.map-archive-recommendation small {
+  color: rgba(244, 239, 231, 0.5);
+}
+
+.map-archive-recommendation strong {
+  color: #fff2d4;
+  font-size: 1.08rem;
+}
+
+.map-archive-location-list {
+  display: grid;
+  margin: 0.2rem -0.35rem 0;
+  overflow-y: auto;
+  scrollbar-color: rgba(217, 181, 109, 0.35) transparent;
+  scrollbar-width: thin;
+}
+
+.map-archive-location-list button {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.9rem 0.35rem;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 239, 231, 0.09);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease, padding 180ms ease;
+}
+
+.map-archive-location-list button:hover,
+.map-archive-location-list button:focus-visible {
+  padding-left: 0.65rem;
+  background: rgba(217, 181, 109, 0.08);
+  outline: none;
+}
+
+.map-archive-location-index {
+  color: rgba(217, 181, 109, 0.7);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.map-archive-location-name {
+  min-width: 0;
+}
+
+.map-archive-location-name strong,
+.map-archive-location-name small {
+  display: block;
+}
+
+.map-archive-location-name strong {
+  overflow: hidden;
+  color: #f5f1e9;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-archive-location-name small {
+  margin-top: 0.2rem;
+  color: rgba(244, 239, 231, 0.4);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.map-archive-location-arrow {
+  color: rgba(217, 181, 109, 0.72);
+  transition: transform 180ms ease;
+}
+
+.map-archive-location-list button:hover .map-archive-location-arrow {
+  transform: translateX(3px);
+}
+
+.map-archive-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  background: #101014;
+  color: #fff;
+  text-align: left;
+}
+
+.map-archive-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.map-archive-cover::after {
+  content: '';
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+}
+
+.map-archive-cover > figcaption {
+  position: absolute;
+  z-index: 1;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.9rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.map-archive-cover small {
+  color: rgba(255, 255, 255, 0.62);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.map-archive-cover strong,
+.map-archive-cover small {
+  display: block;
+}
+
+.map-archive-panel-actions {
+  margin-bottom: 1rem;
+}
+
+.map-archive-film {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding: 0.2rem 0 0.55rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: rgba(217, 181, 109, 0.45) transparent;
+  scrollbar-width: thin;
+}
+
+.map-archive-film-item {
+  flex: 0 0 7rem;
+  display: grid;
+  gap: 0.4rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: rgba(244, 239, 231, 0.6);
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-archive-film-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0.7rem;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.map-archive-film-item:hover img {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.map-archive-film-item span {
+  overflow: hidden;
+  font-size: 0.7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-archive-link {
+  margin-top: 1.3rem;
+}
+
+@keyframes mapArchivePanelEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1100px) {
+  .map-archive-section {
+    padding: 1.5rem 0 4rem;
+  }
+
+  .map-archive-intro {
+    display: block;
+  }
+
+  .map-archive-intro > p {
+    margin-top: 1rem;
+  }
+
+  .map-archive-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-archive-map-board {
+    width: 100%;
+  }
+
+  .map-archive-panel {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .map-archive-film-item {
+    flex-basis: 6.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .map-archive-section {
+    padding-top: 1rem;
+  }
+
+  .map-archive-map-board {
+    border-radius: 0.9rem;
+  }
+
+  .map-archive-country-code {
+    display: none;
+  }
+
+  .map-archive-country-rail {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.55rem;
+    left: 0.6rem;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .map-archive-country-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .map-archive-country-rail button {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2rem;
+    padding: 0.35rem 0.58rem;
+    border: 1px solid rgba(17, 19, 25, 0.18);
+    border-radius: 999px;
+    background: rgba(239, 243, 249, 0.88);
+    color: #171a22;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+  }
+
+  .map-archive-country-rail button.is-active {
+    border-color: #d9b56d;
+    background: #171a22;
+    color: #f4ddb0;
+  }
+
+  .map-archive-country-rail span {
+    color: #9a6e27;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .map-archive-country-rail button.is-active span {
+    color: #f4ddb0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-archive-panel {
+    animation: none;
+  }
+}

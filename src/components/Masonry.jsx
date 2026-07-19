@@ -3,6 +3,14 @@ import { gsap } from 'gsap';
 
 import './Masonry.css';
 
+const MASONRY_QUERIES = [
+  '(min-width:1500px)',
+  '(min-width:1000px)',
+  '(min-width:600px)',
+  '(min-width:400px)'
+];
+const MASONRY_COLUMNS = [4, 3, 2, 2];
+
 const useMedia = (queries, values, defaultValue) => {
   const getValue = () =>
     values[queries.findIndex((query) => window.matchMedia(query).matches)] ?? defaultValue;
@@ -68,8 +76,8 @@ export default function Masonry({
   clickable = true
 }) {
   const columns = useMedia(
-    ['(min-width:1500px)', '(min-width:1000px)', '(min-width:600px)', '(min-width:400px)'],
-    [4, 3, 2, 2],
+    MASONRY_QUERIES,
+    MASONRY_COLUMNS,
     1
   );
 
